@@ -40,6 +40,8 @@ from clearpage.presets import licensed_diagonal
 from clearpage.presets import hocking_outline
 from clearpage.presets import union_parish
 from clearpage.presets import henry_red
+from clearpage.presets import dekalb_outline
+from clearpage.presets import diagonal_not_valid
 from clearpage.presets import lake_outline
 from clearpage.presets import mahoning_outline
 from clearpage.presets import cole_preview
@@ -61,7 +63,7 @@ ROOT = Path(tempfile.mkdtemp(prefix='ClearPage-'))
 PROFILE_ROOT = Path(os.environ.get('LOCALAPPDATA', str(Path.home())))/'ClearPage'/'reviewed-pages'
 LOCK = threading.RLock()
 JOBS = {}
-NATIVE_OUTLINE = {method: module for module in (screened_scans, kane_outline, licensed_diagonal, hocking_outline, union_parish, henry_red, lake_outline, mahoning_outline, cole_preview, not_valid)
+NATIVE_OUTLINE = {method: module for module in (screened_scans, kane_outline, licensed_diagonal, hocking_outline, union_parish, henry_red, lake_outline, mahoning_outline, not_valid, dekalb_outline, cole_preview, diagonal_not_valid)
                   for method in module.METHODS}
 SERVER = None
 HOST = None
@@ -200,7 +202,7 @@ def static(name):
     if name not in ('ui.js', 'ui.css', 'favicon.svg', 'app.js', 'style.css', 'repair.js', 'workspace.js', 'objects.js', 'sections.js', 'simple.css', 'simple.js',
                     'type-dotted-document.webp', 'type-dotted-map.webp', 'type-unofficial-copy.webp', 'type-mahoning-outline.webp',
                     'type-overlay.webp', 'type-huntington.webp', 'type-repeated-diagonal.webp', 'type-polarity.svg',
-                    'type-preble.webp', 'type-not-valid.svg', 'type-red-copy.svg', 'type-flat-gray.svg', 'type-repeated-copy.svg', 'type-nassau.svg', 'type-screened-unofficial.svg', 'type-kane-outline.svg', 'type-licensed-diagonal.svg', 'type-hocking-outline.svg', 'type-union-parish.webp', 'type-henry-red.webp', 'type-lake-outline.webp', 'type-cole-preview.webp'):
+                    'type-preble.webp', 'type-not-valid.svg', 'type-red-copy.svg', 'type-flat-gray.svg', 'type-repeated-copy.svg', 'type-nassau.svg', 'type-screened-unofficial.svg', 'type-kane-outline.svg', 'type-licensed-diagonal.svg', 'type-hocking-outline.svg', 'type-union-parish.webp', 'type-henry-red.webp', 'type-lake-outline.webp', 'type-dekalb-outline.webp', 'type-cole-preview.webp', 'type-diagonal-not-valid.webp'):
         return '', 404
     return send_file(BASE/'static'/name)
 
