@@ -12,6 +12,7 @@ import CleanupSuggestions from './CleanupSuggestions';
 import CompressionDialog from './CompressionDialog';
 
 const presets = [
+  { id: 'mahoning_outline', title: 'Mahoning County · paired UNOFFICIAL COPY', description: 'Choose this for two thin UNOFFICIAL COPY outlines rising from left to right across the upper half of a black-and-white scan.', image: 'mahoning-outline', tag: 'County scans' },
   { id: 'not_valid', title: 'NOT VALID · gray diagonal', description: 'Choose this for large gray NOT VALID lettering running diagonally down the scan. Preserves dark and colored ink at the original resolution. Review faint text and crossings before downloading.', image: 'not-valid', tag: 'Scanned documents' },
   { id: 'cole_preview', title: 'Cole County · crossed preview', description: 'Choose this for a large X with “Cole” on the left and “Preview” on the right. Check any words where the lines or labels crossed the text.', image: 'cole-preview', tag: 'County scans' },
   { id: 'lake_outline', title: 'Lake County · hollow UNOFFICIAL COPY', description: 'Choose this when thin outlines spell UNOFFICIAL COPY from the upper left to the lower right. Preview where a letter crosses handwriting.', image: 'lake-outline', tag: 'County scans' },

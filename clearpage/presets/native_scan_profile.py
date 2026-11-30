@@ -60,6 +60,8 @@ def prepare(source, index, directory, cache, processor, cancelled):
             image.ColorSpace = pikepdf.Name.DeviceGray
             image.BitsPerComponent = bits
             replace_resource(preview.pages[0], name, image)
+            if '/Thumb' in preview.pages[0].obj:
+                del preview.pages[0].obj['/Thumb']
         save(preview, target, cancelled)
     details = dict(scan_pattern=True, matched=bool(changed), changed=changed, confidence=None,
                    protected=0, reviewed=False, uncertain=bool(changed),
@@ -85,4 +87,6 @@ def export_cached(source, target, keep, directory, cache, cancelled):
                 name = names[0]
                 image = cached.pages[0].Resources.XObject[name]
                 replace_resource(page, name, doc.copy_foreign(image))
+                if '/Thumb' in page.obj:
+                    del page.obj['/Thumb']
         save(doc, target, cancelled)

@@ -7,11 +7,29 @@ import pikepdf
 from pypdf.generic import ContentStream, DecodedStreamObject
 
 from clearpage.presets import lake_outline
+from clearpage.presets import mahoning_outline
 from clearpage.pdf import pdf_overlays
 from clearpage.presets import preble_resampled
 
 
 class RecorderProfileTests(unittest.TestCase):
+    def test_mahoning_removes_shifted_outline_fragments_around_ink(self):
+        outline = mahoning_outline.outlines()[0]
+        mask = outline.copy()
+        # Recorder lettering breaks around existing text and ruled lines.
+        mask[245:275] = 0
+        mask[258:262, 170:490] = 1
+        ink = np.zeros((750, 750), dtype=np.uint8)
+        ink[45:665, 78:698] = mask
+        area, remove = mahoning_outline.matching_fragments(ink, outline, 65, 65)
+        area[remove] = 0
+        expected = np.zeros_like(ink)
+        expected[303:307, 248:568] = 1
+        np.testing.assert_array_equal(ink, expected)
+        self.assertIsNone(mahoning_outline.matching_fragments(ink, outline, 65, 65))
+        ink[45:200, 78:698] |= outline[:155]
+        self.assertIsNone(mahoning_outline.matching_fragments(ink, outline, 65, 65))
+
     def test_lettered_overlay_requires_the_complete_translucent_diagonal_word(self):
         resources = {'/Font': {'/F': {'/Subtype':'/TrueType','/BaseFont':'/Test+Calibri-Bold'}},
                      '/ExtGState': {'/Light': {'/ca':.35}}, '/XObject': {'/Scan':{'/Subtype':'/Image'}}}
